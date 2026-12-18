@@ -1,0 +1,108 @@
+<section class="skills-section">
+  <header class="section-header">
+    <div class="header-titles">
+      <span class="section-tag">CONTROL DE FLUJO & COMPONENTES</span>
+      <h2>2. Catálogo de Habilidades (&#64;for & &#64;empty)</h2>
+    </div>
+
+    <div class="header-right">
+      <!-- Progreso calculado con computed() -->
+      <div class="progress-pill">
+        <span class="progress-text">{{ unlockedCount() }} de {{ totalCount() }} dominadas ({{ progressPercent() }}%)</span>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="progressPercent()"></div>
+        </div>
+      </div>
+
+      <!-- BOTÓN VER CÓDIGO -->
+      <button type="button" class="btn-code" (click)="showCodeModal.set(true)" title="Ver código fuente de este bloque">
+        <span class="code-icon">‹/›</span> Ver código
+      </button>
+    </div>
+  </header>
+
+  <!-- Mensaje de estado dinámico con @if, @else if, @else -->
+  <div class="status-alert">
+    @if (totalCount() === 0) {
+      <p class="alert-empty">⚠️ El catálogo está vacío. Utiliza el botón "Restaurar" para volver a cargar habilidades.</p>
+    } @else if (progressPercent() === 100) {
+      <p class="alert-complete">🏆 ¡Excelente! Has completado todas las competencias del catálogo.</p>
+    } @else if (progressPercent() >= 50) {
+      <p class="alert-half">🚀 Buen ritmo: más del 50% de las habilidades desbloqueadas.</p>
+    } @else {
+      <p class="alert-start">🎯 Haz clic en "Desbloquear" en las tarjetas para interactuar con los eventos.</p>
+    }
+  </div>
+
+  <!-- Formulario para agregar habilidad -->
+  <form class="add-form" (ngSubmit)="addSkill()">
+    <div class="form-row">
+      <input
+        type="text"
+        [(ngModel)]="newSkillName"
+        name="skillName"
+        placeholder="Nombre de la competencia (ej. Inyección de Dependencias)"
+        maxlength="50"
+      />
+      <select [(ngModel)]="newSkillCategory" name="skillCategory" class="category-select">
+        <option value="reactivity">Reactividad</option>
+        <option value="template">Plantillas</option>
+        <option value="architecture">Arquitectura</option>
+        <option value="core">Núcleo</option>
+      </select>
+      <button type="submit" class="btn-add" [disabled]="!newSkillName.trim()">
+        Añadir +
+      </button>
+    </div>
+  </form>
+
+  <!-- Barra de control para probar @empty y filtros -->
+  <div class="list-controls">
+    <button
+      type="button"
+      class="btn-filter"
+      [class.active]="filterUnlockedOnly()"
+      (click)="toggleFilter()"
+    >
+      {{ filterUnlockedOnly() ? 'Ver Todas' : 'Solo Desbloqueadas' }}
+    </button>
+
+    <div class="action-buttons">
+      <button type="button" class="btn-clear" (click)="clearList()" title="Vaciar la lista para observar el bloque @empty">
+        Vaciar lista (Ver &#64;empty)
+      </button>
+      <button type="button" class="btn-restore" (click)="restoreDefaults()">
+        Restaurar Catálogo
+      </button>
+    </div>
+  </div>
+
+  <!-- RENDERIZADO CON @for Y @empty -->
+  <div class="cards-grid">
+    @for (item of visibleSkills(); track item.id) {
+      <app-child-card
+        [skill]="item"
+        (toggleUnlock)="onToggleUnlock($event)"
+        (deleteSkill)="onDeleteSkill($event)"
+      />
+    } @empty {
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h3>No hay habilidades para mostrar</h3>
+        <p>
+          El bloque <code>&#64;empty</code> se activa de forma declarativa cuando la colección iterada está vacía.
+        </p>
+        <button type="button" class="btn-restore" (click)="restoreDefaults()">
+          Restaurar Habilidades Iniciales
+        </button>
+      </div>
+    }
+  </div>
+
+  <!-- MODAL DE CÓDIGO CON 4 PESTAÑAS -->
+  <app-code-modal
+    [(isOpen)]="showCodeModal"
+    title="Bloque 2: @for con @empty y Comunicación @Input / @Output"
+    [files]="codeFiles"
+  />
+</section>

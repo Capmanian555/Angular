@@ -1,0 +1,49 @@
+<article
+  class="card"
+  [class.is-dragon]="fighter.faction === 'dragon'"
+  [class.is-robot]="fighter.faction === 'robot'"
+  [class.is-defeated]="fighter.status === 'derrotado'"
+>
+  <header class="card-top">
+    <span class="faction">{{ fighter.faction | factionBadge }}</span>
+    <button type="button" class="btn-dismiss" (click)="onDismiss()" title="Retirar de la arena" aria-label="Retirar de la arena">
+      ✕
+    </button>
+  </header>
+
+  <h3 class="name">
+    @if (fighter.status === 'derrotado') {
+      <span aria-hidden="true">💀</span>
+    }
+    {{ fighter.name }}
+  </h3>
+
+  <p class="status" [class]="'status status-' + fighter.status">{{ fighter.status }}</p>
+
+  <div class="health">
+    <div class="health-text">
+      <span>{{ fighter.health }} / {{ fighter.maxHealth }} HP</span>
+      <span>{{ healthRatio | percent }}</span>
+    </div>
+    <div
+      class="bar"
+      role="progressbar"
+      [attr.aria-valuenow]="fighter.health"
+      aria-valuemin="0"
+      [attr.aria-valuemax]="fighter.maxHealth"
+    >
+      <div class="bar-fill" [style.width.%]="healthRatio * 100"></div>
+    </div>
+  </div>
+
+  <p class="power">Poder de ataque: <strong>{{ fighter.attackPower }}</strong> · Victorias: <strong>{{ fighter.victories }}</strong></p>
+
+  <footer class="actions">
+    <button type="button" class="btn-attack" (click)="onAttack()" [disabled]="fighter.status === 'derrotado'">
+      ⚔️ Atacar (-15)
+    </button>
+    <button type="button" class="btn-heal" (click)="onHeal()" [disabled]="fighter.health === fighter.maxHealth">
+      🧪 Curar (+10)
+    </button>
+  </footer>
+</article>

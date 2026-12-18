@@ -1,0 +1,62 @@
+<section class="lab-card">
+  <header class="lab-header">
+    <div class="lab-title-group">
+      <span class="lab-tag">REACTIVIDAD DE GRANULARIDAD FINA</span>
+      <h2>1. Laboratorio de Signals & Computed</h2>
+    </div>
+
+    <!-- BOTÓN PARA ABRIR MODAL CON CÓDIGO REAL -->
+    <button type="button" class="btn-code" (click)="showCodeModal.set(true)" title="Ver código fuente de este bloque">
+      <span class="code-icon">‹/›</span> Ver código
+    </button>
+  </header>
+
+  <div class="metrics-row">
+    <div class="metric-box">
+      <span class="metric-label">Signal: counter()</span>
+      <span class="metric-value">{{ counter() }}</span>
+    </div>
+
+    <span class="operator">× 2 =</span>
+
+    <div class="metric-box">
+      <span class="metric-label">Computed: double()</span>
+      <span class="metric-value highlight">{{ double() }}</span>
+    </div>
+
+    <span class="operator">| ^2 =</span>
+
+    <div class="metric-box">
+      <span class="metric-label">Computed: squared()</span>
+      <span class="metric-value highlight-alt">{{ squared() }}</span>
+    </div>
+  </div>
+
+  <div class="actions-row">
+    <button type="button" class="btn-primary" (click)="increment()">
+      +1 (update)
+    </button>
+    <button type="button" class="btn-secondary" (click)="decrement()" [disabled]="counter() === 0">
+      -1 (update)
+    </button>
+    <button type="button" class="btn-ghost" (click)="reset()">
+      Reiniciar (set: 0)
+    </button>
+  </div>
+
+  <div class="tech-note">
+    <span class="tech-icon">💡</span>
+    <p>
+      Al actualizar <code>counter.update(v => v + 1)</code>, Angular notifica exclusivamente
+      a los nodos del DOM vinculados a <code>counter()</code>, <code>double()</code> y <code>squared()</code>,
+      sin recorrer ni reevaluar componentes no afectados.
+    </p>
+  </div>
+
+  <!-- MODAL DE CÓDIGO CON PESTAÑAS (TS y HTML) -->
+  <app-code-modal
+    [(isOpen)]="showCodeModal"
+    title="Bloque 1: Signals, Computed & Effects"
+    [files]="codeFiles"
+  />
+</section>

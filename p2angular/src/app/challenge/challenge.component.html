@@ -1,0 +1,54 @@
+<main class="challenge-page">
+  <div class="challenge-container">
+    <header class="challenge-header">
+      <a routerLink="/" class="back-link">← Volver a la Misión 02</a>
+      <h1>La Arena de Combate: <span>Dragones vs Robots</span></h1>
+      <p class="intro">Ataca, cura y retira combatientes: las vidas de cada bando se recalculan solas.</p>
+    </header>
+
+    <!-- Totales y dominancia: solo si queda alguien en la arena -->
+    @if (fighters().length > 0) {
+      <section class="scoreboard" aria-label="Marcador de la batalla">
+        <div class="side side-dragon" [class.is-leader]="leader() === 'dragon'">
+          <span class="side-name">🐉 Dragones @if (leader() === 'dragon') { <span aria-label="Líder">🏆</span> }</span>
+          <strong class="side-hp">{{ dragonHealth() }} HP</strong>
+        </div>
+        <p class="dominance">{{ dominanceMessage() }}</p>
+        <div class="side side-robot" [class.is-leader]="leader() === 'robot'">
+          <span class="side-name">🤖 Robots @if (leader() === 'robot') { <span aria-label="Líder">🏆</span> }</span>
+          <strong class="side-hp">{{ robotHealth() }} HP</strong>
+        </div>
+      </section>
+    }
+
+    <!-- Todos siguen en la arena, pero derrotados: @empty NO salta -->
+    @if (allDefeated()) {
+      <div class="banner banner-defeat" role="status">
+        <p>¡Todos los combatientes han caído en combate! 💀</p>
+        <button type="button" (click)="resetBattle()">🔄 Reiniciar batalla</button>
+      </div>
+    }
+
+    <section class="arena" aria-label="Arena">
+      @for (fighter of fighters(); track fighter.id) {
+        <app-fighter-card
+          [fighter]="fighter"
+          (attack)="onAttack($event)"
+          (heal)="onHeal($event)"
+          (dismiss)="onDismiss($event)"
+        />
+      } @empty {
+        <div class="banner banner-empty" role="status">
+          <p>¡La arena está desierta! Todos los combatientes han abandonado el cuadrilátero.</p>
+          <button type="button" (click)="resetBattle()">🔄 Reiniciar batalla</button>
+        </div>
+      }
+    </section>
+
+    @if (fighters().length > 0) {
+      <footer class="footer-actions">
+        <button type="button" class="btn-reset" (click)="resetBattle()">🔄 Reiniciar batalla</button>
+      </footer>
+    }
+  </div>
+</main>

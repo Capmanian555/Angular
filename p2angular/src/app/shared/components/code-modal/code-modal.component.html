@@ -1,0 +1,68 @@
+@if (isOpen()) {
+  <div class="modal-backdrop" (click)="close()">
+    <div class="modal-dialog" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <!-- CABECERA DEL MODAL -->
+      <header class="modal-header">
+        <div class="header-info">
+          <span class="code-badge">‹/› CÓDIGO FUENTE</span>
+          <h3 class="modal-title">{{ title() }}</h3>
+        </div>
+        <button type="button" class="btn-close" (click)="close()" aria-label="Cerrar modal de código">
+          ✕
+        </button>
+      </header>
+
+      <!-- BARRA DE PESTAÑAS DE FICHEROS -->
+      @if (files().length > 0) {
+        <nav class="tabs-nav" aria-label="Ficheros del bloque">
+          <div class="tabs-list">
+            @for (file of files(); track file.name; let i = $index) {
+              <button
+                type="button"
+                class="tab-btn"
+                [class.active]="i === activeIndex()"
+                (click)="setTab(i)"
+              >
+                <span class="file-icon">
+                  @switch (file.language) {
+                    @case ('typescript') { 🟦 }
+                    @case ('html') { 🟧 }
+                    @case ('css') { 🟪 }
+                    @default { 📄 }
+                  }
+                </span>
+                <span class="file-name">{{ file.name }}</span>
+              </button>
+            }
+          </div>
+
+          <button
+            type="button"
+            class="btn-copy"
+            (click)="copyCurrentCode()"
+            title="Copiar código al portapapeles"
+          >
+            {{ isCopied() ? '✓ Copiado' : 'Copiar código' }}
+          </button>
+        </nav>
+      }
+
+      <!-- CUERPO CON CÓDIGO -->
+      <div class="modal-body">
+        @if (currentFile(); as file) {
+          <pre class="code-block"><code>{{ file.code }}</code></pre>
+        } @else {
+          <p class="empty-code">No hay archivos disponibles para este bloque.</p>
+        }
+      </div>
+
+      <!-- PIE DEL MODAL -->
+      <footer class="modal-footer">
+        <span class="file-counter">{{ activeIndex() + 1 }} de {{ files().length }} archivos</span>
+        <button type="button" class="btn-dismiss" (click)="close()">
+          Cerrar
+        </button>
+      </footer>
+    </div>
+  </div>
+}

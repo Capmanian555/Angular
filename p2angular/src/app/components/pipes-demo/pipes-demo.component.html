@@ -1,0 +1,69 @@
+<section class="pipes-section">
+  <header class="section-header">
+    <div class="header-titles">
+      <span class="section-tag">TRANSFORMACIÓN EN LA VISTA</span>
+      <h2>3. Pipes en Acción: Personalizados y Nativos</h2>
+    </div>
+
+    <!-- BOTÓN VER CÓDIGO -->
+    <button type="button" class="btn-code" (click)="showCodeModal.set(true)" title="Ver código fuente de este bloque">
+      <span class="code-icon">‹/›</span> Ver código
+    </button>
+  </header>
+
+  <!-- Input reactivo para probar MayusPipe en vivo -->
+  <div class="test-input-box">
+    <label for="sample-input">Escribe para transformar en tiempo real con <code>MayusPipe</code>:</label>
+    <input
+      id="sample-input"
+      type="text"
+      [ngModel]="sampleText()"
+      (ngModelChange)="updateText($event)"
+      placeholder="Escribe cualquier texto..."
+    />
+  </div>
+
+  <div class="pipes-table-wrapper">
+    <table class="pipes-table">
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Sintaxis en Plantilla</th>
+          <th>Resultado Renderizado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge-custom">Personalizado</span></td>
+          <td><code>sampleText() | mayus</code></td>
+          <td><mark class="highlight-result">{{ sampleText() | mayus }}</mark></td>
+        </tr>
+        <tr>
+          <td><span class="badge-native">Nativo Date</span></td>
+          <td><code>sampleDate() | date:'EEEE, d MMMM y HH:mm'</code></td>
+          <td>{{ sampleDate() | date:'EEEE, d MMMM y HH:mm' }}</td>
+        </tr>
+        <tr>
+          <td><span class="badge-native">Nativo Slice</span></td>
+          <td><code>sampleText() | slice:0:15</code></td>
+          <td>{{ sampleText() | slice:0:15 }}...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tech-note">
+    <span class="tech-icon">📌</span>
+    <p>
+      <strong>Regla de diseño:</strong> Los Pipes están concebidos exclusivamente para formateo de presentación visual.
+      Nunca deben realizar peticiones HTTP, operaciones asíncronas pesadas ni mutar la variable original del componente.
+    </p>
+  </div>
+
+  <!-- MODAL DE CÓDIGO -->
+  <app-code-modal
+    [(isOpen)]="showCodeModal"
+    title="Bloque 3: Tuberías de Transformación (Pipes)"
+    [files]="codeFiles"
+  />
+</section>

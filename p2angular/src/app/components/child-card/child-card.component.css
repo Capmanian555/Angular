@@ -1,0 +1,188 @@
+:host {
+  display: block;
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 18px;
+  padding: 18px 20px;
+  background: linear-gradient(145deg, rgb(30 27 50 / 92%), rgb(21 20 35 / 95%));
+  box-shadow: 0 10px 30px rgb(0 0 0 / 22%);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(168 138 255 / 40%);
+  box-shadow: 0 14px 36px rgb(168 138 255 / 14%);
+}
+
+.skill-card.is-unlocked {
+  border-color: rgb(98 228 187 / 35%);
+  background: linear-gradient(145deg, rgb(30 36 55 / 92%), rgb(19 26 38 / 95%));
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.skill-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 750;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border: 1px solid transparent;
+}
+
+.badge-reactivity {
+  background: rgb(255 204 0 / 14%);
+  color: #ffd644;
+  border-color: rgb(255 214 68 / 30%);
+}
+
+.badge-template {
+  background: rgb(168 138 255 / 15%);
+  color: #c9baff;
+  border-color: rgb(168 138 255 / 35%);
+}
+
+.badge-arch {
+  background: rgb(98 228 187 / 15%);
+  color: #8ce8dd;
+  border-color: rgb(98 228 187 / 35%);
+}
+
+.badge-core {
+  background: rgb(255 120 180 / 15%);
+  color: #ff94c2;
+  border-color: rgb(255 148 194 / 35%);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 12px;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.meta-label {
+  color: #8f8a9e;
+}
+
+.meta-val {
+  color: #ded9ed;
+  font-weight: 600;
+}
+
+.level-tag {
+  text-transform: capitalize;
+  background: rgb(255 255 255 / 6%);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.status-text {
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.status-active {
+  color: #62e4bb;
+}
+
+.status-locked {
+  color: #a49fb2;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+}
+
+.btn-action {
+  flex: 1;
+  min-height: 38px;
+  border: 0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 160ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-unlock {
+  background: linear-gradient(135deg, #a787ff, #805df5);
+  color: #fff;
+  box-shadow: 0 4px 14px rgb(128 93 245 / 25%);
+}
+
+.btn-unlock:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.btn-lock {
+  background: rgb(255 255 255 / 8%);
+  color: #b8b2c9;
+  border: 1px solid rgb(255 255 255 / 12%);
+}
+
+.btn-lock:hover {
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+}
+
+.btn-delete {
+  min-height: 38px;
+  min-width: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 70 70 / 25%);
+  border-radius: 10px;
+  background: rgb(255 50 50 / 10%);
+  color: #ff8585;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  transition: all 160ms ease;
+}
+
+.btn-delete:hover {
+  background: rgb(255 50 50 / 22%);
+  color: #ffb5b5;
+  transform: translateY(-1px);
+}

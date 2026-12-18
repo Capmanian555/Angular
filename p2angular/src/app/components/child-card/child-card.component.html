@@ -1,0 +1,73 @@
+<!-- Tarjeta de habilidad: componente hijo presentacional -->
+<article class="skill-card" [class.is-unlocked]="skill.unlocked">
+  <header class="card-header">
+    <!-- El pipe 'mayus' transforma el nombre de la habilidad -->
+    <h3 class="skill-title">{{ skill.name | mayus }}</h3>
+
+    <!-- Control de flujo @switch para representar badges según categoría -->
+    <div class="category-badge">
+      @switch (skill.category) {
+        @case ('reactivity') {
+          <span class="badge badge-reactivity">⚡ REACTIVIDAD</span>
+        }
+        @case ('template') {
+          <span class="badge badge-template">🎨 PLANTILLAS</span>
+        }
+        @case ('architecture') {
+          <span class="badge badge-arch">🏛️ ARQUITECTURA</span>
+        }
+        @default {
+          <span class="badge badge-core">⚙️ NÚCLEO</span>
+        }
+      }
+    </div>
+  </header>
+
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-label">Nivel:</span>
+      <span class="meta-val level-tag">{{ skill.level }}</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-label">Registrado:</span>
+      <!-- Pipe nativo DatePipe de Angular con formateo regional -->
+      <span class="meta-val">{{ skill.registeredAt | date:'dd/MM/yyyy HH:mm' }}</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-label">Estado:</span>
+      @if (skill.unlocked) {
+        <span class="status-text status-active">✓ Desbloqueado</span>
+      } @else {
+        <span class="status-text status-locked">🔒 En progreso</span>
+      }
+    </div>
+  </div>
+
+  <footer class="card-actions">
+    <!-- Al hacer click, el componente hijo EMITE un evento hacia el padre con (click)="onToggle()" -->
+    <button
+      type="button"
+      class="btn-action"
+      [class.btn-unlock]="!skill.unlocked"
+      [class.btn-lock]="skill.unlocked"
+      (click)="onToggle()"
+      [attr.aria-label]="skill.unlocked ? 'Bloquear habilidad' : 'Desbloquear habilidad'"
+    >
+      @if (skill.unlocked) {
+        <span>Bloquear</span>
+      } @else {
+        <span>Desbloquear ✦</span>
+      }
+    </button>
+
+    <!-- Botón secundario para emitir petición de eliminación hacia el padre -->
+    <button
+      type="button"
+      class="btn-delete"
+      (click)="onDelete()"
+      title="Eliminar habilidad de la lista"
+    >
+      ✕
+    </button>
+  </footer>
+</article>

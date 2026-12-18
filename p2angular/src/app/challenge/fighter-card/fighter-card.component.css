@@ -1,0 +1,144 @@
+:host {
+  display: block;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 16px 18px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-top-width: 4px;
+  border-radius: 14px;
+  background: rgb(20 19 34 / 90%);
+  transition: filter 0.2s, opacity 0.2s;
+}
+
+.is-dragon {
+  border-top-color: #ff8a4c;
+}
+
+.is-robot {
+  border-top-color: #4cc9ff;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.faction {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #cfc8e6;
+}
+
+.name {
+  margin: 0;
+  font-size: 18px;
+  color: #fff;
+}
+
+.status {
+  margin: 0;
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-listo {
+  background: rgb(98 228 187 / 18%);
+  color: #62e4bb;
+}
+
+.status-herido {
+  background: rgb(255 214 68 / 18%);
+  color: #ffd644;
+}
+
+.status-derrotado {
+  background: rgb(255 99 99 / 18%);
+  color: #ff7b7b;
+}
+
+.health-text {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: #ded9ed;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 10%);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #62e4bb;
+  transition: width 0.25s ease;
+}
+
+.power {
+  margin: 0;
+  font-size: 12px;
+  color: #a39cba;
+}
+
+.power strong {
+  color: #ded9ed;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.actions button {
+  flex: 1;
+  margin: 0;
+  font-size: 13px;
+}
+
+.btn-attack {
+  background: #d9485f;
+}
+
+.btn-heal {
+  background: #1f9d7a;
+}
+
+.btn-dismiss {
+  margin: 0;
+  padding: 2px 8px;
+  background: rgb(255 255 255 / 8%);
+  color: #cfc8e6;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Derrotado: apagado y en escala de grises */
+.is-defeated {
+  filter: grayscale(1);
+  opacity: 0.6;
+  border-style: dashed;
+}
+
+.is-defeated .name {
+  text-decoration: line-through;
+  color: #9a94ae;
+}
